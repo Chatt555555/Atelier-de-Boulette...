@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atelier de Boulette | คราฟต์ลูกชิ้นเวย์โปรตีนข้ามมิติ</title>
+    
+    <!-- Google Fonts: Playfair Display (Serif/หรูหรา) & Prompt (Sans-serif/อ่านง่าย) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Prompt"', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: '#0a0a0a',
+                        darker: '#050505',
+                        gold: '#d4af37',
+                        scifi: '#00f3ff',
+                        light: '#f8fafc'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Model-Viewer for 3D Objects -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.1.1/model-viewer.min.js"></script>
+
+    <style>
+        /* Custom Styles & Animations */
+        body { background-color: #050505; color: #e2e8f0; }
+        
+        /* Cinematic Dark Background */
+        .cinematic-bg {
+            background: radial-gradient(circle at center, #1a1a1a 0%, #050505 100%);
+        }
+
+        /* Parallax Layer Styles */
+        .parallax-layer {
+            transition: transform 0.1s ease-out;
+            will-change: transform;
+        }
+
+        /* Tooltip Animation */
+        .nutrition-tooltip {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+        .group:hover .nutrition-tooltip {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Warp Portal Animation */
+        .warp-portal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 100vw;
+            height: 100vw;
+            background: radial-gradient(circle, rgba(0,243,255,0.8) 0%, rgba(10,10,10,1) 60%);
+            border-radius: 50%;
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.8s ease;
+        }
+        .warp-active {
+            transform: translate(-50%, -50%) scale(2);
+            opacity: 1;
+            animation: pulse-warp 0.5s infinite alternate;
+        }
+        @keyframes pulse-warp {
+            from { filter: hue-rotate(0deg); }
+            to { filter: hue-rotate(45deg); }
+        }
+
+        /* Marble Background for Menu */
+        .marble-bg {
+            background-color: #f8fafc;
+            background-image: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)" opacity="0.05"/%3E%3C/svg%3E');
+        }
+    </style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden">
+
+    <!-- 1. Hero Section (The Grand Entrance) -->
+    <header class="relative h-screen flex flex-col items-center justify-center cinematic-bg text-center px-4 overflow-hidden">
+        <!-- Ambient Light Effect -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[80vw] md:w-[40vw] md:h-[40vw] bg-scifi opacity-5 blur-[150px] rounded-full pointer-events-none"></div>
+
+        <h1 class="font-serif text-5xl md:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-gold to-yellow-200 mb-4 z-10">
+            Atelier de Boulette
+        </h1>
+        <p class="font-sans text-lg md:text-xl text-gray-400 max-w-2xl z-10 tracking-wide mb-8">
+            ศิลปะแห่งลูกชิ้นเวย์โปรตีนระดับพรีเมียม <br/> 
+            <span class="text-scifi font-light text-sm md:text-base">บริการจัดส่งสุดล้ำด้วย 'Timemachine' และ 'ประตูไปไหนก็ได้'</span>
+        </p>
+
+        <!-- 3D Model Placeholder -->
+        <div class="w-full max-w-md h-64 md:h-80 relative z-10 mb-8 cursor-grab">
+            <!-- 📌 หมายเหตุ: เปลี่ยน src เป็นไฟล์ .glb ของคุณ -->
+            <model-viewer 
+                src="https://modelviewer.dev/shared-assets/models/Astronaut.glb" 
+                alt="3D Model of Midnight Magic" 
+                auto-rotate 
+                camera-controls 
+                class="w-full h-full bg-transparent outline-none">
+            </model-viewer>
+            <p class="text-xs text-gray-500 mt-2 italic">* จำลองโมเดลลูกชิ้นมนตราสีนิล (ลองหมุนดูสิ)</p>
+        </div>
+
+        <a href="#menu" class="z-10 px-8 py-3 border border-gold text-gold hover:bg-gold hover:text-dark transition duration-300 font-serif tracking-widest text-sm uppercase">
+            Explore Collection
+        </a>
+    </header>
+
+    <!-- 1.5 Signature Dish Section (Interactive Parallax) -->
+    <!-- 📌 หมายเหตุ: เปลี่ยนภาพ src ให้เป็นไฟล์ PNG แบบไม่มีพื้นหลัง (แต่ละเลเยอร์) เพื่อเอฟเฟกต์ที่สมบูรณ์ -->
+    <section id="signature" class="py-24 bg-dark relative overflow-hidden flex flex-col md:flex-row items-center justify-center min-h-[80vh] px-8">
+        <div class="md:w-1/2 text-left z-20 mb-12 md:mb-0">
+            <h2 class="font-serif text-4xl text-gold mb-4">Deconstructed Masterpiece</h2>
+            <p class="text-gray-400 font-light leading-relaxed max-w-md">
+                สัมผัสความพิถีพิถันของ "มนตราสีนิล" ผ่านการแยกองค์ประกอบ เลื่อนจอเพื่อชมวัตถุดิบที่ผสานกันอย่างลงตัวจากมิติที่แตกต่าง
+            </p>
+        </div>
+        
+        <div class="md:w-1/2 relative h-[400px] w-full flex justify-center items-center">
+            <!-- เลเยอร์ที่ 1: ซอส/ตกแต่ง (เคลื่อนที่เร็ว) -->
+            <img src="https://via.placeholder.com/200x200/111/fff?text=Sauce+(Top)" alt="Layer 1" class="parallax-layer absolute z-30 drop-shadow-2xl" data-speed="0.8">
+            <!-- เลเยอร์ที่ 2: เนื้อลูกชิ้น (เคลื่อนที่ปานกลาง) -->
+            <img src="https://via.placeholder.com/250x250/333/fff?text=Meatball+(Mid)" alt="Layer 2" class="parallax-layer absolute z-20 drop-shadow-2xl" data-speed="0.4">
+            <!-- เลเยอร์ที่ 3: ฐาน/ผัก (เคลื่อนที่ช้า) -->
+            <img src="https://via.placeholder.com/300x150/222/fff?text=Base+(Bottom)" alt="Layer 3" class="parallax-layer absolute z-10 drop-shadow-2xl mt-20" data-speed="0.1">
+        </div>
+    </section>
+
+    <!-- 2. Product Gallery (Clean & Scannable Light Mode) -->
+    <section id="menu" class="py-24 marble-bg text-darker">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-4xl font-bold mb-2">นิทรรศการลูกชิ้น</h2>
+                <p class="text-gray-500 font-light">The Masterpiece Collection</p>
+            </div>
+
+            <!-- Grid Layout -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- 📌 หมายเหตุ: วนลูปการ์ดสินค้า คุณสามารถเปลี่ยนรูปภาพในแท็ก img ได้ -->
+                <!-- Card 1 -->
+                <div class="group relative bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition duration-300 overflow-hidden cursor-pointer">
+                    <div class="aspect-square bg-gray-100 rounded-full mb-6 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1529042410759-befb1204b468?auto=format&fit=crop&w=400&q=80" alt="หญ้าอุดมสมบูรณ์" class="object-cover w-full h-full group-hover:scale-110 transition duration-500">
+                        <!-- Tooltip โภชนาการ -->
+                        <div class="nutrition-tooltip absolute inset-0 bg-dark/80 flex flex-col items-center justify-center text-white p-4 text-center rounded-full">
+                            <span class="text-gold font-serif text-lg mb-1">Nutrition</span>
+                            <span class="text-sm">Protein: 22g</span>
+                            <span class="text-sm">Cal: 120 kcal</span>
+                        </div>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-center">หญ้าอุดมสมบูรณ์</h3>
+                    <p class="text-center text-gray-500 text-sm">The Verdant Pasture (รสชาเขียว)</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="group relative bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition duration-300 overflow-hidden cursor-pointer">
+                    <div class="aspect-square bg-gray-100 rounded-full mb-6 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1605433247501-698725862cea?auto=format&fit=crop&w=400&q=80" alt="ทุ่งรวงทอง" class="object-cover w-full h-full group-hover:scale-110 transition duration-500">
+                        <div class="nutrition-tooltip absolute inset-0 bg-dark/80 flex flex-col items-center justify-center text-white p-4 text-center rounded-full">
+                            <span class="text-gold font-serif text-lg mb-1">Nutrition</span>
+                            <span class="text-sm">Protein: 20g</span>
+                            <span class="text-sm">Cal: 135 kcal</span>
+                        </div>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-center">ทุ่งรวงทอง</h3>
+                    <p class="text-center text-gray-500 text-sm">Golden Harvest (รสข้าวโอ๊ต)</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group relative bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition duration-300 overflow-hidden cursor-pointer">
+                    <div class="aspect-square bg-gray-100 rounded-full mb-6 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1509482560494-4126f8225994?auto=format&fit=crop&w=400&q=80" alt="แสงอาทิตย์รุ่งอรุณ" class="object-cover w-full h-full group-hover:scale-110 transition duration-500">
+                        <div class="nutrition-tooltip absolute inset-0 bg-dark/80 flex flex-col items-center justify-center text-white p-4 text-center rounded-full">
+                            <span class="text-gold font-serif text-lg mb-1">Nutrition</span>
+                            <span class="text-sm">Protein: 21g</span>
+                            <span class="text-sm">Cal: 110 kcal</span>
+                        </div>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-center">แสงอาทิตย์รุ่งอรุณ</h3>
+                    <p class="text-center text-gray-500 text-sm">Morning Glow (รสฟักทอง)</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="group relative bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition duration-300 overflow-hidden cursor-pointer">
+                    <div class="aspect-square bg-gray-100 rounded-full mb-6 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=400&q=80" alt="ขุมทรัพย์ใต้ดิน" class="object-cover w-full h-full group-hover:scale-110 transition duration-500">
+                        <div class="nutrition-tooltip absolute inset-0 bg-dark/80 flex flex-col items-center justify-center text-white p-4 text-center rounded-full">
+                            <span class="text-gold font-serif text-lg mb-1">Nutrition</span>
+                            <span class="text-sm">Protein: 18g</span>
+                            <span class="text-sm">Cal: 140 kcal</span>
+                        </div>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-center">ขุมทรัพย์ใต้ดิน</h3>
+                    <p class="text-center text-gray-500 text-sm">Earth’s Jewel (รสมันญี่ปุ่น)</p>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="group relative bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition duration-300 overflow-hidden cursor-pointer">
+                    <div class="aspect-square bg-gray-100 rounded-full mb-6 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1620248880625-f71af762ab8f?auto=format&fit=crop&w=400&q=80" alt="มรกตแห่งพงไพร" class="object-cover w-full h-full group-hover:scale-110 transition duration-500">
+                        <div class="nutrition-tooltip absolute inset-0 bg-dark/80 flex flex-col items-center justify-center text-white p-4 text-center rounded-full">
+                            <span class="text-gold font-serif text-lg mb-1">Nutrition</span>
+                            <span class="text-sm">Protein: 24g</span>
+                            <span class="text-sm">Cal: 105 kcal</span>
+                        </div>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-center">มรกตแห่งพงไพร</h3>
+                    <p class="text-center text-gray-500 text-sm">Deep Forest Emerald (รสผักโขม)</p>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="group relative bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition duration-300 overflow-hidden cursor-pointer">
+                    <div class="aspect-square bg-gray-100 rounded-full mb-6 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=400&q=80" alt="พละกำลังสีขาว" class="object-cover w-full h-full group-hover:scale-110 transition duration-500">
+                        <div class="nutrition-tooltip absolute inset-0 bg-dark/80 flex flex-col items-center justify-center text-white p-4 text-center rounded-full">
+                            <span class="text-gold font-serif text-lg mb-1">Nutrition</span>
+                            <span class="text-sm">Protein: 30g</span>
+                            <span class="text-sm">Cal: 180 kcal</span>
+                        </div>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-center">พละกำลังสีขาว</h3>
+                    <p class="text-center text-gray-500 text-sm">Prime Strength (หมูล้วน 98%)</p>
+                </div>
+
+                <!-- Card 7 -->
+                <div class="group relative bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition duration-300 overflow-hidden cursor-pointer">
+                    <div class="aspect-square bg-gray-100 rounded-full mb-6 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1559742811-822873691df8?auto=format&fit=crop&w=400&q=80" alt="เจ้าสมุทร" class="object-cover w-full h-full group-hover:scale-110 transition duration-500">
+                        <div class="nutrition-tooltip absolute inset-0 bg-dark/80 flex flex-col items-center justify-center text-white p-4 text-center rounded-full">
+                            <span class="text-gold font-serif text-lg mb-1">Nutrition</span>
+                            <span class="text-sm">Protein: 28g</span>
+                            <span class="text-sm">Cal: 115 kcal</span>
+                        </div>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-center">เจ้าสมุทร</h3>
+                    <p class="text-center text-gray-500 text-sm">Oceanic Pearl (รสกุ้งล้วน)</p>
+                </div>
+
+                <!-- Card 8 -->
+                <div class="group relative bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition duration-300 overflow-hidden cursor-pointer">
+                    <div class="aspect-square bg-gray-100 rounded-full mb-6 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1511381939415-e440c9c39a48?auto=format&fit=crop&w=400&q=80" alt="มนตราสีนิล" class="object-cover w-full h-full group-hover:scale-110 transition duration-500">
+                        <div class="nutrition-tooltip absolute inset-0 bg-dark/80 flex flex-col items-center justify-center text-white p-4 text-center rounded-full">
+                            <span class="text-gold font-serif text-lg mb-1">Nutrition</span>
+                            <span class="text-sm">Protein: 25g</span>
+                            <span class="text-sm">Cal: 160 kcal</span>
+                        </div>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-center">มนตราสีนิล</h3>
+                    <p class="text-center text-gray-500 text-sm">Midnight Magic (รสช็อกโกแลต)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Pricing & Cart + 4. Checkout & Multi-Dimensional Delivery (Combined in Dark Mode) -->
+    <section class="py-24 bg-dark border-t border-gray-800">
+        <div class="container mx-auto px-4 max-w-5xl">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                
+                <!-- Pricing & Package -->
+                <div>
+                    <h2 class="font-serif text-3xl text-gold mb-6">Select Your Masterpiece</h2>
+                    <p class="text-gray-400 mb-8 font-light">เลือกขนาดผลงานศิลปะที่คุณต้องการบรรจุลงในกล่อง</p>
+                    
+                    <div class="space-y-4 mb-8">
+                        <label class="flex items-center justify-between p-4 border border-gray-800 rounded-lg cursor-pointer hover:border-gold transition">
+                            <div class="flex items-center gap-4">
+                                <input type="radio" name="size" value="S" class="w-5 h-5 accent-gold" checked>
+                                <div>
+                                    <span class="font-bold text-lg block">Size S</span>
+                                    <span class="text-sm text-gray-500">10 ลูก (คละรสได้)</span>
+                                </div>
+                            </div>
+                            <span class="font-serif text-xl text-white">69.-</span>
+                        </label>
+
+                        <label class="flex items-center justify-between p-4 border border-gray-800 rounded-lg cursor-pointer hover:border-gold transition">
+                            <div class="flex items-center gap-4">
+                                <input type="radio" name="size" value="M" class="w-5 h-5 accent-gold">
+                                <div>
+                                    <span class="font-bold text-lg block">Size M</span>
+                                    <span class="text-sm text-gray-500">15 ลูก (คละรสได้)</span>
+                                </div>
+                            </div>
+                            <span class="font-serif text-xl text-white">99.-</span>
+                        </label>
+
+                        <label class="flex items-center justify-between p-4 border border-gray-800 rounded-lg cursor-pointer hover:border-gold transition">
+                            <div class="flex items-center gap-4">
+                                <input type="radio" name="size" value="L" class="w-5 h-5 accent-gold">
+                                <div>
+                                    <span class="font-bold text-lg block">Size L <span class="text-xs bg-gold text-dark px-2 py-0.5 rounded ml-2">BEST VALUE</span></span>
+                                    <span class="text-sm text-gray-500">25 ลูก (คละรสได้)</span>
+                                </div>
+                            </div>
+                            <span class="font-serif text-xl text-white">149.-</span>
+                        </label>
+                    </div>
+
+                    <button onclick="addToCartWarp()" class="w-full bg-scifi text-dark font-bold py-4 rounded hover:bg-white hover:text-scifi transition duration-300 flex justify-center items-center gap-2 shadow-[0_0_15px_rgba(0,243,255,0.4)]">
+                        Add to Dimensional Cart
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                    </button>
+                </div>
+
+                <!-- Checkout Form -->
+                <div class="bg-darker p-8 border border-gray-800 rounded-xl relative overflow-hidden">
+                    <h2 class="font-serif text-2xl text-white mb-6 border-b border-gray-800 pb-4">ฟอร์มสั่งซื้อข้ามมิติ</h2>
+                    
+                    <form id="checkoutForm" onsubmit="submitOrder(event)">
+                        <!-- Basic Info -->
+                        <div class="space-y-4 mb-8">
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-1">นามประชากร (Name)</label>
+                                <input type="text" required class="w-full bg-transparent border border-gray-700 rounded p-3 text-white focus:border-gold focus:outline-none transition">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-1">รหัสสื่อสาร (Phone)</label>
+                                <input type="tel" required class="w-full bg-transparent border border-gray-700 rounded p-3 text-white focus:border-gold focus:outline-none transition">
+                            </div>
+                        </div>
+
+                        <!-- Delivery Method Switcher -->
+                        <h3 class="font-bold text-scifi mb-4 flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                            ระบุวิธีจัดส่ง
+                        </h3>
+                        
+                        <div class="flex gap-4 mb-6">
+                            <label class="flex-1 text-center py-2 border border-scifi text-scifi rounded cursor-pointer hover:bg-scifi/10 transition has-[:checked]:bg-scifi has-[:checked]:text-dark">
+                                <input type="radio" name="deliveryMethod" value="time" class="hidden" onchange="toggleDeliveryMode()" checked>
+                                Timemachine
+                            </label>
+                            <label class="flex-1 text-center py-2 border border-pink-500 text-pink-500 rounded cursor-pointer hover:bg-pink-500/10 transition has-[:checked]:bg-pink-500 has-[:checked]:text-dark">
+                                <input type="radio" name="deliveryMethod" value="door" class="hidden" onchange="toggleDeliveryMode()">
+                                Anywhere Door
+                            </label>
+                        </div>
+
+                        <!-- Dynamic Fields -->
+                        <div id="timeMachineField" class="mb-8 block">
+                            <label class="block text-sm text-gray-400 mb-1">เลือกยุคสมัยปลายทาง</label>
+                            <select class="w-full bg-darker border border-scifi rounded p-3 text-scifi focus:outline-none appearance-none">
+                                <option value="stone">ยุคหิน (ล่าสัตว์และเก็บของป่า)</option>
+                                <option value="egypt">อียิปต์โบราณ (ยุคสร้างพีระมิด)</option>
+                                <option value="renaissance">ยุคเรเนสซองส์ (ฟื้นฟูศิลปวิทยาการ)</option>
+                                <option value="future">ยุคอนาคต 2099 (Cyberpunk Era)</option>
+                            </select>
+                        </div>
+
+                        <div id="anywhereDoorField" class="mb-8 hidden">
+                            <label class="block text-sm text-gray-400 mb-1">ระบุพิกัดหรือมิติปลายทาง</label>
+                            <input type="text" placeholder="เช่น ยอดเขาเอเวอเรสต์, ดาวอังคาร, หรือห้องนั่งเล่นบ้านคุณ..." class="w-full bg-transparent border border-pink-500 rounded p-3 text-pink-500 placeholder-pink-800 focus:outline-none transition">
+                        </div>
+
+                        <button type="submit" class="w-full bg-white text-dark font-serif font-bold py-3 rounded hover:bg-gold transition duration-300">
+                            Confirm Transmission
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Review Section (เสียงสะท้อนข้ามเวลา) -->
+    <section class="py-20 bg-darker border-t border-gray-900">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <div class="text-center mb-12">
+                <h2 class="font-serif text-3xl text-white mb-2">เสียงสะท้อนข้ามเวลา</h2>
+                <p class="text-gray-500 text-sm">Echoes from Dimensions</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Review 1 -->
+                <div class="border border-gray-800 p-6 rounded-lg bg-dark">
+                    <div class="flex text-gold mb-3 text-sm">★★★★★</div>
+                    <p class="text-gray-300 font-light text-sm italic mb-4">"รสชาติ 'มนตราสีนิล' ล้ำลึกมาก ข้าสั่งผ่านประตูไปไหนก็ได้มาส่งถึงลุ่มแม่น้ำไนล์ อร่อยจนอยากสร้างพีระมิดถวาย"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center font-serif text-gold">P</div>
+                        <div>
+                            <p class="text-white text-sm font-bold">ฟาโรห์ ทุตโมส</p>
+                            <p class="text-gray-600 text-xs">1479 BC</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="border border-gray-800 p-6 rounded-lg bg-dark">
+                    <div class="flex text-gold mb-3 text-sm">★★★★★</div>
+                    <p class="text-gray-300 font-light text-sm italic mb-4">"ลูกชิ้น 'พละกำลังสีขาว' ให้โปรตีนยอดเยี่ยมมาก ไทม์แมชชีนมาส่งตรงเวลาเป๊ะก่อนข้าจะออกไปลุยโคลอสเซียม"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center font-serif text-gold">M</div>
+                        <div>
+                            <p class="text-white text-sm font-bold">มาร์คัส ออเรลิอุส</p>
+                            <p class="text-gray-600 text-xs">161 AD</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="border border-gray-800 p-6 rounded-lg bg-dark">
+                    <div class="flex text-gold mb-3 text-sm">★★★★★</div>
+                    <p class="text-gray-300 font-light text-sm italic mb-4">"สั่ง 'เจ้าสมุทร' มารับประทานบนสถานีอวกาศ แพ็กเกจรักษาแรงดันได้ดีเยี่ยม รสชาติเหนือแรงโน้มถ่วง"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center font-serif text-gold">A</div>
+                        <div>
+                            <p class="text-white text-sm font-bold">นักบินอวกาศ X-99</p>
+                            <p class="text-gray-600 text-xs">2099 AD</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-black text-center text-gray-600 text-xs">
+        <p>&copy; 2026 Atelier de Boulette. Dimensional Delivery Service. All rights reserved.</p>
+    </footer>
+
+    <!-- Warp Portal Element (Hidden initially) -->
+    <div id="warpPortal" class="warp-portal flex items-center justify-center text-dark font-bold text-2xl z-50">
+        <span class="bg-white/90 px-6 py-2 rounded-full shadow-lg">Item teleported to cart!</span>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- 1. Parallax Scrolling Effect สำหรับ Signature Dish ---
+        window.addEventListener('scroll', () => {
+            const layers = document.querySelectorAll('.parallax-layer');
+            const scrollY = window.scrollY;
+            
+            layers.forEach(layer => {
+                const speed = layer.getAttribute('data-speed');
+                // เลื่อน Y ตามค่า Scroll และ Speed
+                const yPos = -(scrollY * speed);
+                layer.style.transform = `translateY(${yPos}px)`;
+            });
+        });
+
+        // --- 2. Gimmick: Add to Cart Warp Portal Effect ---
+        function addToCartWarp() {
+            const portal = document.getElementById('warpPortal');
+            portal.classList.add('warp-active');
+            
+            // ปิด Effect หลังจาก 1.5 วินาที
+            setTimeout(() => {
+                portal.classList.remove('warp-active');
+            }, 1500);
+        }
+
+        // --- 3. Checkout Form: สลับรูปแบบการจัดส่ง (Time Machine vs Anywhere Door) ---
+        function toggleDeliveryMode() {
+            const method = document.querySelector('input[name="deliveryMethod"]:checked').value;
+            const timeField = document.getElementById('timeMachineField');
+            const doorField = document.getElementById('anywhereDoorField');
+
+            if (method === 'time') {
+                timeField.classList.remove('hidden');
+                timeField.classList.add('block');
+                doorField.classList.remove('block');
+                doorField.classList.add('hidden');
+            } else {
+                timeField.classList.remove('block');
+                timeField.classList.add('hidden');
+                doorField.classList.remove('hidden');
+                doorField.classList.add('block');
+            }
+        }
+
+        // --- 4. Submit Order & Fetch API (จำลอง Webhook) ---
+        async function submitOrder(event) {
+            event.preventDefault(); // ป้องกันการรีเฟรชหน้า
+
+            console.log('🛸 กำลังส่งคำสั่งซื้อข้ามมิติ...');
+            
+            // เปลี่ยนปุ่มเป็นสถานะกำลังโหลด
+            const btn = event.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerText;
+            btn.innerText = 'Transmitting Data...';
+            btn.classList.add('animate-pulse');
+
+            // โครงสร้างข้อมูลจำลองที่จะส่งไป Webhook
+            const formData = {
+                name: event.target[0].value,
+                phone: event.target[1].value,
+                deliveryMethod: document.querySelector('input[name="deliveryMethod"]:checked').value,
+                timestamp: new Date().toISOString()
+            };
+
+            // 📌 จุดสำหรับใส่ URL Webhook ของจริง (เช่น Zapier, Make, หรือ API ของคุณ)
+            const webhookUrl = 'https://jsonplaceholder.typicode.com/posts'; // ใช้ URL จำลองสำหรับการเทส
+
+            try {
+                const response = await fetch(webhookUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                if (response.ok) {
+                    console.log('✅ คำสั่งซื้อเดินทางข้ามมิติสำเร็จ:', await response.json());
+                    alert('Transmitted! ออเดอร์ของคุณถูกส่งไปยังมิติปลายทางแล้ว');
+                    event.target.reset(); // เคลียร์ฟอร์ม
+                } else {
+                    throw new Error('Transmission Failed');
+                }
+            } catch (error) {
+                console.error('❌ มิติเกิดการแปรปรวน:', error);
+                alert('เกิดข้อผิดพลาดในการเปิดประตูมิติ กรุณาลองใหม่อีกครั้ง');
+            } finally {
+                // คืนค่าปุ่มกลับมาเหมือนเดิม
+                btn.innerText = originalText;
+                btn.classList.remove('animate-pulse');
+            }
+        }
+    </script>
+</body>
+</html>
